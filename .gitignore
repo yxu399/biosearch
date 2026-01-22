@@ -36,3 +36,17 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Virtual environment
+.venv/
+venv/
+
+# Build artifacts
+biosearch.egg-info/
+build/
+dist/
+*.egg-info/
+
+# Keep directory structure
+!data/raw_pdfs/.gitkeep
+!data/processed/.gitkeep
