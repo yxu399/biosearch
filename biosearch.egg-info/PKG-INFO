@@ -1,0 +1,27 @@
+Metadata-Version: 2.4
+Name: biosearch
+Version: 0.1.0
+Summary: Hybrid search engine for biomedical documents using BioBERT
+Author-email: Your Name <your.email@example.com>
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi==0.104.1
+Requires-Dist: uvicorn[standard]==0.24.0
+Requires-Dist: pydantic==2.5.0
+Requires-Dist: pydantic-settings==2.1.0
+Requires-Dist: psycopg2-binary==2.9.9
+Requires-Dist: sqlalchemy==2.0.23
+Requires-Dist: transformers==4.35.2
+Requires-Dist: torch==2.1.1
+Requires-Dist: faiss-cpu==1.7.4
+Requires-Dist: rank-bm25==0.2.2
+Requires-Dist: sentence-transformers==2.2.2
+Requires-Dist: PyMuPDF==1.23.8
+Requires-Dist: pypdf==3.17.1
+Requires-Dist: python-dotenv==1.0.0
+Requires-Dist: numpy==1.24.3
+Requires-Dist: tqdm==4.66.1
+Provides-Extra: dev
+Requires-Dist: pytest>=7.4.0; extra == "dev"
+Requires-Dist: black>=23.7.0; extra == "dev"
+Requires-Dist: ruff>=0.0.285; extra == "dev"

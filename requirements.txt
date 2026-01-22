@@ -1,0 +1,25 @@
+# Web Framework
+fastapi>=0.104.1
+uvicorn[standard]>=0.24.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# Database
+psycopg2-binary>=2.9.9
+sqlalchemy>=2.0.23
+
+# NLP & Search
+transformers>=4.35.0
+torch>=2.2.0
+faiss-cpu>=1.8.0
+rank-bm25>=0.2.2
+sentence-transformers>=2.2.2
+
+# PDF Processing
+PyMuPDF>=1.23.0
+pypdf>=3.17.0
+
+# Utilities
+python-dotenv>=1.0.0
+numpy>=1.26.0
+tqdm>=4.66.0
