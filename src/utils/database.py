@@ -14,9 +14,8 @@ from .config import settings
 # Create engine
 engine = create_engine(
     settings.database_url,
-    pool_pre_ping=True,  # Verify connections before using
-    echo=False  # Set to True for SQL debugging
-)
+    pool_pre_ping=True,  
+    echo=False  
 
 # Session factory
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
@@ -28,7 +27,6 @@ Base = declarative_base()
 class DocumentChunk(Base):
     """
     Represents a chunk of text from a document.
-    Matches the schema in spec Section 2.4.
     
     Note: The Python attribute is 'chunk_metadata' but maps to 
     database column 'metadata' to avoid SQLAlchemy reserved name conflict.

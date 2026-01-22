@@ -41,7 +41,11 @@ class Settings(BaseSettings):
     PROCESSED_DIR: str = "./data/processed"
     FAISS_INDEX_PATH: str = "./data/processed/index.faiss"
     BM25_INDEX_PATH: str = "./data/processed/index_bm25.pkl"
-    
+
+    # ONNX Configuration
+    USE_ONNX: bool = False
+    ONNX_MODEL_PATH: str = "./data/models/biobert_onnx"
+
     @property
     def database_url(self) -> str:
         """Construct PostgreSQL connection URL."""
@@ -49,7 +53,7 @@ class Settings(BaseSettings):
             f"postgresql://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}"
             f"@{self.POSTGRES_HOST}:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
         )
-    
+
     class Config:
         env_file = ".env"
         case_sensitive = True

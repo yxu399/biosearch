@@ -1,6 +1,5 @@
 """
 Text chunking with sliding window overlap.
-Implements the strategy from spec Section Q5.
 """
 from typing import List, Dict
 from transformers import AutoTokenizer
@@ -66,12 +65,12 @@ class TextChunker:
             # Tokenize the page
             tokens = self.tokenizer.encode(
                 text,
-                add_special_tokens=False,  # We'll add them during encoding
+                add_special_tokens=False, 
                 truncation=False
             )
             
             # Skip if page is too short
-            if len(tokens) < 50:  # Arbitrary minimum
+            if len(tokens) < 50: 
                 logger.debug(f"Skipping short page {page_num} ({len(tokens)} tokens)")
                 continue
             

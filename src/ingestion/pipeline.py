@@ -23,9 +23,6 @@ logger = logging.getLogger(__name__)
 class IngestionPipeline:
     """
     Batch ingestion pipeline for PDF documents.
-    
-    From spec: "Process 400k pages in <6 hours with idempotent design."
-    For MVP, we process a smaller corpus but with the same architecture.
     """
     
     def __init__(
@@ -69,7 +66,7 @@ class IngestionPipeline:
             logger.error(f"No PDF files found in {self.pdf_dir}")
             return
         
-        logger.info(f"\n📁 Found {len(pdf_files)} PDF files")
+        logger.info(f"\n Found {len(pdf_files)} PDF files")
         
         # Step 2: Process PDFs to chunks
         all_chunks = self._process_pdfs(pdf_files)
@@ -88,7 +85,7 @@ class IngestionPipeline:
         logger.info(f"✓ Sparse index saved to {settings.BM25_INDEX_PATH}")
         
         logger.info("\n" + "="*60)
-        logger.info("✅ Ingestion pipeline complete!")
+        logger.info(" Ingestion pipeline complete!")
         logger.info("="*60)
     
     def _discover_pdfs(self) -> List[Path]:
@@ -111,7 +108,7 @@ class IngestionPipeline:
         """
         all_chunks = []
         
-        logger.info("\n📄 Processing PDFs...")
+        logger.info("\n Processing PDFs...")
         for pdf_path in tqdm(pdf_files, desc="Processing PDFs"):
             try:
                 # Generate stable document_id from filename
@@ -145,7 +142,7 @@ class IngestionPipeline:
         
         Uses UPSERT for idempotency (spec requirement).
         """
-        logger.info("\n💾 Storing chunks in database...")
+        logger.info("\n Storing chunks in database...")
         
         chunk_id_map = {}
         
@@ -166,7 +163,7 @@ class IngestionPipeline:
                         chunk_metadata=chunk['metadata']
                     )
                     session.add(db_chunk)
-                    session.flush()  # Get the auto-generated chunk_id
+                    session.flush()  
                 else:
                     # Update existing chunk (idempotent)
                     db_chunk.chunk_text = chunk['text']
@@ -182,7 +179,7 @@ class IngestionPipeline:
     
     def _build_vector_index(self, chunks: List[Dict], chunk_id_map: Dict[str, int]):
         """Build and save FAISS vector index."""
-        logger.info("\n🔢 Building vector index...")
+        logger.info("\n Building vector index...")
         
         # Extract texts and chunk_ids in order
         texts = [chunk['text'] for chunk in chunks]
@@ -206,7 +203,7 @@ class IngestionPipeline:
     
     def _build_sparse_index(self, chunks: List[Dict], chunk_id_map: Dict[str, int]):
         """Build and save BM25 sparse index."""
-        logger.info("\n📊 Building sparse index...")
+        logger.info("\n Building sparse index...")
         
         # Extract texts and chunk_ids in order
         texts = [chunk['text'] for chunk in chunks]
